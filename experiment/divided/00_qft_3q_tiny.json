@@ -1,0 +1,44 @@
+{
+  "campaigns": [
+    {
+      "campaign_id": "qft-3-line-tiny",
+      "circuit": {
+        "family": "qft",
+        "num_qubits": 3
+      },
+      "mode": "advanced",
+      "topology_source": "synthetic",
+      "synthetic_topology": {
+        "shape": "line",
+        "num_qubits": 3
+      },
+      "seeds": [
+        1
+      ],
+      "parallel_workers": 1,
+      "rl": {
+        "algorithm": "MaskablePPO",
+        "total_timesteps": 2000,
+        "frontier_mode": "dag",
+        "lookahead_window": 5,
+        "max_steps": 5,
+        "learning_rate": 0.0001,
+        "clip_range": 0.1,
+        "target_kl": 0.03,
+        "n_eval_episodes": 1,
+        "finetune_timesteps": null,
+        "cycle_window": 4,
+        "stagnation_patience": 20
+      },
+      "mo": {
+        "effort_mode": "custom",
+        "use_quick": false,
+        "population_size": 4,
+        "n_generations": 10,
+        "selection_modes": [
+          "compromise"
+        ]
+      }
+    }
+  ]
+}
